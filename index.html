@@ -41,7 +41,7 @@
         }
     </script>
 
-    <script src="./api-config.js"></script>
+    <script src="./api-config.js?v=2"></script>
 
     <style>
         body {
@@ -552,11 +552,12 @@
         // =====================================================================
         async function postToApi(path, payload) {
             const isGitHubPages = window.location.hostname.endsWith('.github.io');
+            const isLocalDevelopment = ['localhost', '127.0.0.1'].includes(window.location.hostname);
             if (!apiBaseUrl && isGitHubPages) {
                 throw new Error('A busca real ainda não foi configurada. O backend precisa ser publicado e definido em api-config.js.');
             }
 
-            const endpoint = apiBaseUrl || window.location.origin;
+            const endpoint = isLocalDevelopment || !apiBaseUrl ? window.location.origin : apiBaseUrl;
             const response = await fetch(`${endpoint}${path}`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
