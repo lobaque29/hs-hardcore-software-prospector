@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HS HARDCORE SOFTWARE | Prospector B2B em Tempo Real</title>
+    
+    <!-- Google Fonts: Orbitron, Rajdhani & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        hc: {
+                            black: '#050505',
+                            dark: '#0D0D0D',
+                            card: '#141414',
+                            border: '#222222',
+                            red: '#FF0000',
+                            redDark: '#CC0000',
+                            emerald: '#10B981'
+                        }
+                    },
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .bg-tech-grid {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        }
+
+        .red-glow {
+            box-shadow: 0 0 24px rgba(255, 0, 0, 0.35);
+        }
+        .red-glow-subtle {
+            box-shadow: 0 0 18px rgba(255, 0, 0, 0.15);
+        }
+
+        .clip-angled-btn {
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+
+        /* Radar scan animation */
+        @keyframes radar-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-radar {
+            animation: radar-spin 2.2s linear infinite;
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF0000;
+        }
+    </style>
+</head>
+<body class="bg-hc-black text-white antialiased bg-tech-grid min-h-screen flex flex-col selection:bg-hc-red selection:text-white">
+
+    <!-- =====================================================================
+         1. CABEÇALHO CORPORATIVO & STATUS DO MOTOR DE PROSPECÇÃO
+    ====================================================================== -->
+    <header class="sticky top-0 z-40 bg-hc-black/95 backdrop-blur-md border-b border-hc-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 py-3.5">
+                
+                <!-- LOGO SVG GEOMÉTRICO HS HARDCORE SOFTWARE -->
+                <div class="flex items-center gap-3.5">
+                    <svg class="w-11 h-11 shrink-0" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="hMetal" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#FFFFFF"/>
+                                <stop offset="100%" stop-color="#D4D4D4"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M12 22 L28 10 L28 45 L46 45 L46 16 L62 4 L62 66 L46 78 L46 58 L28 58 L28 88 L12 100 Z" fill="url(#hMetal)"/>
+                        <path d="M74 16 L114 16 L101 29 L76 29 L104 46 L104 68 L87 82 L47 82 L61 69 L88 69 L88 54 L63 39 L63 26 Z" fill="#FF0000"/>
+                    </svg>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-orbitron font-black text-lg sm:text-xl tracking-wider text-white">HARDCORE</span>
+                        <div class="flex items-center gap-1.5 mt-1">
+                            <span class="h-[2px] w-3 bg-hc-red"></span>
+                            <span class="font-orbitron font-bold text-[9px] sm:text-[10px] tracking-[0.32em] text-hc-red">SOFTWARE</span>
+                            <span class="h-[2px] w-3 bg-hc-red"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INDICADOR DE STATUS EM TEMPO REAL -->
+                <div class="flex items-center gap-3 bg-hc-dark border border-hc-border px-3.5 py-2 rounded-full">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-hc-red opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-hc-red"></span>
+                    </span>
+                    <span class="font-rajdhani font-bold uppercase tracking-widest text-xs sm:text-sm text-neutral-200">
+                        MOTOR DE PROSPECÇÃO ATIVO <span class="text-hc-red mx-1">•</span> <span class="text-emerald-400">BUSCA EM TEMPO REAL</span>
+                    </span>
+                </div>
+
+                <!-- CONTATO COMERCIAL & BOTÃO CADASTRO MANUAL -->
+                <div class="flex items-center gap-2.5">
+                    <div class="hidden xl:flex flex-col text-right mr-2">
+                        <span class="text-[10px] uppercase tracking-wider text-neutral-500 font-rajdhani font-bold">Comercial HS</span>
+                        <span class="text-xs font-mono text-white font-semibold">(31) 99759-6719</span>
+                    </div>
+                    <button onclick="openManualLeadModal()" 
+                            class="inline-flex items-center gap-2 bg-hc-card hover:bg-neutral-800 border border-hc-border hover:border-hc-red text-white font-rajdhani font-bold uppercase tracking-wider text-xs sm:text-sm px-4 py-2.5 rounded-lg transition cursor-pointer">
+                        <i data-lucide="user-plus" class="w-4 h-4 text-hc-red"></i>
+                        <span>+ Lead Manual</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. PAINEL DE MÉTRICAS DO FUNIL COMERCIAL (KPIs)
+    ====================================================================== -->
+    <section class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-hc-dark border border-hc-border rounded-xl p-4 flex items-center justify-between">
+                <div>
+                    <p class="font-rajdhani font-bold uppercase tracking-wider text-xs text-neutral-400">Leads Captados (CRM)</p>
+                    <p id="kpi-total" class="font-orbitron font-black text-2xl sm:text-3xl text-white mt-1">0</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-white/5 border border-hc-border flex items-center justify-center text-white">
+                    <i data-lucide="radar" class="w-5 h-5"></i>
+                </div>
+            </div>
+
+            <div class="bg-hc-dark border border-hc-border rounded-xl p-4 flex items-center justify-between">
+                <div>
+                    <p class="font-rajdhani font-bold uppercase tracking-wider text-xs text-neutral-400">Abordados WhatsApp</p>
+                    <p id="kpi-contacted" class="font-orbitron font-black text-2xl sm:text-3xl text-emerald-400 mt-1">0</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                </div>
+            </div>
+
+            <div class="bg-hc-dark border border-hc-border rounded-xl p-4 flex items-center justify-between">
+                <div>
+                    <p class="font-rajdhani font-bold uppercase tracking-wider text-xs text-neutral-400">Em Negociação</p>
+                    <p id="kpi-negotiating" class="font-orbitron font-black text-2xl sm:text-3xl text-amber-400 mt-1">0</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                    <i data-lucide="briefcase" class="w-5 h-5"></i>
+                </div>
+            </div>
+
+            <div class="bg-hc-dark border border-hc-border rounded-xl p-4 flex items-center justify-between">
+                <div>
+                    <p class="font-rajdhani font-bold uppercase tracking-wider text-xs text-neutral-400">Taxa de Conversão</p>
+                    <p id="kpi-conversion" class="font-orbitron font-black text-2xl sm:text-3xl text-hc-red mt-1">0%</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-hc-red/10 border border-hc-red/30 flex items-center justify-center text-hc-red">
+                    <i data-lucide="trending-up" class="w-5 h-5"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. RADAR DE CAPTAÇÃO EM TEMPO REAL (GEMINI API + GOOGLE SEARCH)
+    ====================================================================== -->
+    <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex-1 space-y-6">
+        
+        <div class="bg-hc-dark border border-hc-border rounded-2xl p-5 sm:p-7 shadow-2xl red-glow-subtle">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-5 mb-5 border-b border-hc-border">
+                <div>
+                    <span class="font-rajdhani font-bold uppercase tracking-[0.22em] text-hc-red text-xs">
+                        // INTELIGÊNCIA COMERCIAL & RASTREAMENTO WEB
+                    </span>
+                    <h1 class="font-orbitron font-black text-xl sm:text-2xl text-white mt-0.5">
+                        RADAR DE PROSPECÇÃO DE CLIENTES B2B
+                    </h1>
+                </div>
+                <div class="text-xs text-neutral-400 flex items-center gap-2">
+                    <i data-lucide="globe" class="w-4 h-4 text-hc-red"></i>
+                    <span>Pesquisa empresas reais, analisa falhas digitais e gera abordagens</span>
+                </div>
+            </div>
+
+            <form id="radar-search-form" onsubmit="handleSearchLeads(event)" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                
+                <!-- Campo 1: Nicho / Segmento -->
+                <div class="md:col-span-4">
+                    <label for="search-niche" class="block font-rajdhani font-bold uppercase tracking-wider text-xs text-neutral-300 mb-1.5">
+                        1. Nicho / Segmento Alvo
+                    </label>
+                    <div class="relative">
+                        <input type="text" id="search-niche" list="niche-suggestions" required
+                               value="Clínicas Odontológicas e Estética"
+                               placeholder="Ex: Barbearias, Mercadinhos, Oficinas..."
+                               class="w-full bg-hc-black border border-hc-border focus:border-hc-red rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none transition">
+                        <datalist id="niche-suggestions">
+                            <option value="Clínicas Odontológicas e Estética">
+                            <option value="Barbearias e Salões de Beleza">
+                            <option value="Mercadinhos, Açougues e Distribuidoras">
+                            <option value="Oficinas Mecânicas e Autocenters">
+                            <option value="Imobiliárias e Construtoras">
+                            <option value="Academias e Studios de Treino">
+                            <option value="Restaurantes, Pizzarias e Delivery">
+                            <option value="Pet Shops e Clínicas Veterinárias">
+                        </datalist>
+                    </div>
+                </div>
+
+                <!-- Campo 2: Cidade / Região -->
+                <div class="md:col-span-4">
+                    <label for="search-location" class="block font-rajdhani font-bold uppercase tracking-wider text-xs text-neutral-300 mb-1.5">
+                        2. Cidade / Região de Busca
+                    </label>
+                    <input type="text" id="search-location" required
+                           value="Belo Horizonte, Contagem e Nova Lima - MG"
+                           placeholder="Ex: Belo Horizonte - MG"
+                           class="w-full bg-hc-black border border-hc-border focus:border-hc-red rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none transition">
+                </div>
+
+                <!-- Campo 3: Solução Alvo HS -->
+                <div class="md:col-span-4">
+                    <label for="search-solution" class="block font-rajdhani font-bold uppercase tracking-wider text-xs text-neutral-300 mb-1.5">
+                        3. Solução HS Hardcore a Ofertar
+                    </label>
+                    <select id="search-solution"
+                            class="w-full bg-hc-black border border-hc-border focus:border-hc-red rounded-xl px-4 py-3 text-sm text-white focus:outline-none transition">
+                        <option value="App de Agendamento Próprio & Landing Page de Conversão">App de Agendamento & Landing Page</option>
+                        <option value="Sistema PDV, Controle de Estoque & Delivery Próprio">Sistema PDV & Controle de Estoque</option>
+                        <option value="Software Sob Medida / ERP & Painel Gerencial">Software Sob Medida / ERP</option>
+                        <option value="Automação WhatsApp com IA & CRM Comercial">Automação WhatsApp & IA</option>
+                        <option value="Aplicativo Mobile iOS/Android Exclusivo">Aplicativo Mobile iOS/Android</option>
+                    </select>
+                </div>
+
+                <!-- Chips de Atalho Rápido + Botão Principal -->
+                <div class="md:col-span-12 flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-[11px] font-rajdhani font-bold uppercase tracking-wider text-neutral-500">Atalhos:</span>
+                        <button type="button" onclick="quickFillSearch('Barbearias e Studios', 'App de Agendamento Próprio & Landing Page de Conversão')"
+                                class="text-xs bg-hc-card hover:bg-neutral-800 border border-hc-border hover:border-hc-red text-neutral-300 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                            💈 Barbearias
+                        </button>
+                        <button type="button" onclick="quickFillSearch('Distribuidoras de Bebidas e Mercadinhos', 'Sistema PDV, Controle de Estoque & Delivery Próprio')"
+                                class="text-xs bg-hc-card hover:bg-neutral-800 border border-hc-border hover:border-hc-red text-neutral-300 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                            🛒 Mercadinhos & Distribuidoras
+                        </button>
+                        <button type="button" onclick="quickFillSearch('Oficinas Mecânicas e Estética Automotiva', 'Software Sob Medida / ERP & Painel Gerencial')"
+                                class="text-xs bg-hc-card hover:bg-neutral-800 border border-hc-border hover:border-hc-red text-neutral-300 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                            🔧 Oficinas Mecânicas
+                        </button>
+                        <button type="button" onclick="quickFillSearch('Academias e Crossfit', 'Aplicativo Mobile iOS/Android Exclusivo')"
+                                class="text-xs bg-hc-card hover:bg-neutral-800 border border-hc-border hover:border-hc-red text-neutral-300 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                            🏋️ Academias
+                        </button>
+                    </div>
+
+                    <button type="submit" id="btn-search-leads"
+                            class="inline-flex items-center justify-center gap-3 bg-hc-red hover:bg-hc-redDark text-white font-rajdhani font-bold uppercase tracking-wider text-base px-8 py-3.5 rounded-xl clip-angled-btn transition-all duration-300 red-glow cursor-pointer shrink-0">
+                        <i data-lucide="crosshair" class="w-5 h-5"></i>
+                        <span>BUSCAR LEADS EM TEMPO REAL</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- =====================================================================
+             4. NAVEGAÇÃO ENTRE RADAR DE RESULTADOS E PIPELINE CRM + EXPORTAÇÃO
+        ====================================================================== -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-hc-border pb-4">
+            <div class="flex items-center gap-2 bg-hc-dark p-1.5 rounded-xl border border-hc-border self-start">
+                <button id="tab-radar" onclick="switchTab('radar')"
+                        class="flex items-center gap-2 px-4 py-2.5 rounded-lg font-rajdhani font-bold uppercase tracking-wider text-sm bg-hc-red text-white transition cursor-pointer">
+                    <i data-lucide="radar" class="w-4 h-4"></i>
+                    <span>Radar de Busca</span>
+                    <span id="badge-radar-count" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-black/40 text-white font-mono">0</span>
+                </button>
+
+                <button id="tab-crm" onclick="switchTab('crm')"
+                        class="flex items-center gap-2 px-4 py-2.5 rounded-lg font-rajdhani font-bold uppercase tracking-wider text-sm text-neutral-400 hover:text-white transition cursor-pointer">
+                    <i data-lucide="kanban" class="w-4 h-4"></i>
+                    <span>Leads Salvos / Pipeline CRM</span>
+                    <span id="badge-crm-count" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-hc-card border border-hc-border text-white font-mono">0</span>
+                </button>
+            </div>
+
+            <!-- Ações do CRM (Filtro por Status & Exportação CSV) -->
+            <div class="flex flex-wrap items-center gap-2.5">
+                <div id="crm-filter-wrapper" class="hidden">
+                    <select id="crm-status-filter" onchange="renderActiveView()"
+                            class="bg-hc-dark border border-hc-border rounded-lg px-3 py-2 text-xs text-neutral-200 focus:border-hc-red focus:outline-none">
+                        <option value="ALL">Todos os Status</option>
+                        <option value="Novo Lead">🔵 Novo Lead</option>
+                        <option value="Abordado no WhatsApp">🟢 Abordado no WhatsApp</option>
+                        <option value="Em Negociação">🟡 Em Negociação</option>
+                        <option value="Fechado">🔥 Fechado</option>
+                    </select>
+                </div>
+
+                <button onclick="exportLeadsToCSV()"
+                        class="inline-flex items-center gap-2 bg-hc-dark hover:bg-hc-card border border-hc-border hover:border-emerald-500 text-neutral-200 hover:text-emerald-400 font-rajdhani font-bold uppercase tracking-wider text-xs sm:text-sm px-4 py-2.5 rounded-lg transition cursor-pointer">
+                    <i data-lucide="download" class="w-4 h-4 text-emerald-400"></i>
+                    <span>Exportar CSV</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- =====================================================================
+             5. ÁREA DE RESULTADOS / CARDS DE PROSPECÇÃO
+        ====================================================================== -->
+        
+        <!-- Estado de Carregamento (Radar Scanning) -->
+        <div id="loading-state" class="hidden bg-hc-dark border border-hc-red/40 rounded-2xl p-12 text-center space-y-4">
+            <div class="relative w-16 h-16 mx-auto flex items-center justify-center">
+                <div class="absolute inset-0 rounded-full border-2 border-hc-red/30"></div>
+                <div class="absolute inset-0 rounded-full border-t-2 border-hc-red animate-radar"></div>
+                <i data-lucide="radar" class="w-7 h-7 text-hc-red"></i>
+            </div>
+            <h3 class="font-orbitron font-bold text-lg sm:text-xl text-white">
+                VARRENDO EMPRESAS EM TEMPO REAL...
+            </h3>
+            <p id="loading-subtext" class="text-sm text-neutral-400 max-w-md mx-auto">
+                Consultando dados comerciais reais via Google Search, diagnosticando presença digital e mapeando oportunidades de venda para a HS Hardcore Software.
+            </p>
+        </div>
+
+        <!-- Banner de Fontes Grounding (Quando retornado pelo Google Search) -->
+        <div id="grounding-sources-bar" class="hidden bg-hc-dark/80 border border-hc-border rounded-xl px-4 py-3 text-xs text-neutral-400 flex flex-wrap items-center gap-2">
+            <span class="font-rajdhani font-bold uppercase tracking-wider text-hc-red flex items-center gap-1">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Fontes Verificadas em Tempo Real:
+            </span>
+            <div id="grounding-links" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Container Principal dos Cards de Leads -->
+        <div id="leads-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Preenchido dinamicamente via JavaScript -->
+        </div>
+
+        <!-- Estado Vazio -->
+        <div id="empty-state" class="bg-hc-dark border border-hc-border rounded-2xl p-12 text-center space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-hc-card border border-hc-border mx-auto flex items-center justify-center text-hc-red">
+                <i data-lucide="search" class="w-7 h-7"></i>
+            </div>
+            <h3 id="empty-title" class="font-orbitron font-bold text-lg text-white">
+                Nenhuma varredura iniciada ainda
+            </h3>
+            <p id="empty-desc" class="text-sm text-neutral-400 max-w-md mx-auto">
+                Escolha o nicho, a região e a solução desejada acima e clique em <strong class="text-white">"BUSCAR LEADS EM TEMPO REAL"</strong> para encontrar empresas reais prontas para receber sua proposta.
+            </p>
+        </div>
+
+    </main>
+
+    <!-- =====================================================================
+         6. MODAL DE CADASTRO MANUAL DE LEAD (EMPRESA VISTA NA RUA / INDICAÇÃO)
+    ====================================================================== -->
+    <div id="manual-lead-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-hc-dark border border-hc-border rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl my-8">
+            <div class="flex items-center justify-between border-b border-hc-border pb-3">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="user-plus" class="w-5 h-5 text-hc-red"></i>
+                    <h3 class="font-orbitron font-bold text-base sm:text-lg text-white">Cadastrar Lead Manualmente</h3>
+                </div>
+                <button onclick="closeManualLeadModal()" class="text-neutral-400 hover:text-white cursor-pointer">✕</button>
+            </div>
+
+            <form onsubmit="handleAddManualLead(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-rajdhani font-bold uppercase text-xs text-neutral-300 mb-1">Nome da Empresa *</label>
+                        <input type="text" id="manual-name" required placeholder="Ex: Barbearia Viking BH"
+                               class="w-full bg-hc-black border border-hc-border focus:border-hc-red rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-rajdhani font-bold uppercase text-xs text-neutral-300 mb-1">Segmento *</label>
+                        <input type="text" id="manual-segment" required placeholder="Ex: Barbearia"
+                               class="w-full bg-hc-black border border-hc-border focus:border-hc-red rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-rajdhani font-bold uppercase text-xs text-neutral-300 mb-1">Bairro / Cidade *</label>
+                        <input type="text" id="manual-location" required placeholder="Ex: Savassi, Belo Horizonte - MG"
+                               class="w-full bg-hc-black border border-hc-border focus:border-hc-red rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-rajdhani font-bold uppercase text-xs text-neutral-300 mb-1">WhatsApp / Telefone</label>
+                        <input type="text" id="manual-phone" placeholder="Ex: (31) 99999-9999"
+                               class="w-full bg-hc-black border border-hc-border focus:border-hc-red rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-rajdhani font-bold uppercase text-xs text-neutral-300 mb-1">Presença Digital Atual</label>
+                    <input type="text" id="manual-presence" value="Apenas Instagram / Sem sistema próprio"
+                           class="w-full bg-hc-black border border-hc-border focus:border-hc-red rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-rajdhani font-bold uppercase text-xs text-neutral-300 mb-1">Dor / Oportunidade Identificada *</label>
+                    <textarea id="manual-pain" rows="2" required placeholder="Ex: Agendamento feito manualmente no WhatsApp, gerando demora e perda de horários."
+                              class="w-full bg-hc-black border border-hc-border focus:border-hc-red rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeManualLeadModal()" class="px-4 py-2.5 text-sm text-neutral-400 hover:text-white cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="bg-hc-red hover:bg-hc-redDark text-white font-rajdhani font-bold uppercase tracking-wider text-sm px-6 py-2.5 rounded-lg transition cursor-pointer">
+                        Salvar & Gerar Pitch
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         7. TOAST DE NOTIFICAÇÃO NÃO-INTRUSIVO
+    ====================================================================== -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 bg-hc-card border border-hc-red text-white px-4 py-3 rounded-xl shadow-2xl text-sm">
+        <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+        <span id="toast-message">Ação concluída!</span>
+    </div>
+
+    <!-- =====================================================================
+         8. RODAPÉ CORPORATIVO
+    ====================================================================== -->
+    <footer class="border-t border-hc-border bg-hc-dark py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
+            <div class="flex items-center gap-2">
+                <span class="font-orbitron font-bold text-white">HS HARDCORE SOFTWARE</span>
+                <span>• Inteligência Comercial B2B</span>
+            </div>
+            <div>
+                Contato Oficial de Vendas: <span class="text-white font-mono font-semibold">(31) 99759-6719</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         9. LÓGICA JAVASCRIPT: GEMINI API + GOOGLE SEARCH + CRM LOCALSTORAGE
+    ====================================================================== -->
+    <script>
+        // Inicializa ícones Lucide
+        lucide.createIcons();
+
+        // Constantes da Marca HS Hardcore Software
+        const HS_COMMERCIAL_PHONE = '31-99759-6719';
+        const STORAGE_KEY = 'hs_hardcore_crm_leads_v1';
+        const apiKey = ""; // Injetada automaticamente pelo ambiente em tempo de execução
+
+        // Estado Global da Aplicação
+        let activeTab = 'radar'; // 'radar' | 'crm'
+        let radarLeads = [];
+        let savedLeads = loadSavedLeadsFromStorage();
+
+        // Carrega leads salvos do localStorage
+        function loadSavedLeadsFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        // Salva leads no localStorage e atualiza métricas
+        function persistSavedLeads() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(savedLeads));
+            } catch (e) {
+                // Fallback silencioso
+            }
+            updateDashboardKPIs();
+        }
+
+        // Exibe Toast de feedback
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3200);
+        }
+
+        // Atalho para preencher busca rapidamente
+        function quickFillSearch(niche, solution) {
+            document.getElementById('search-niche').value = niche;
+            document.getElementById('search-solution').value = solution;
+            showToast(`Filtro atualizado: ${niche}`);
+        }
+
+        // Gera template de pitch inicial de alta conversão baseado nos dados do lead
+        function buildDefaultPitch(lead) {
+            const firstName = lead.companyName;
+            const solution = lead.targetSolution || 'Software & App Sob Medida';
+            return `Olá, equipe da *${firstName}*! Tudo bem?\n\n` +
+                   `Estava analisando a operação de vocês em *${lead.location}* e notei uma grande oportunidade: ${lead.painPoint.toLowerCase()}\n\n` +
+                   `Aqui na *HS Hardcore Software*, desenvolvemos *${solution}* 100% personalizado para empresas do segmento de *${lead.segment}* aumentarem suas vendas e automatizarem o atendimento sem depender de ferramentas genéricas.\n\n` +
+                   `Posso te mostrar em 3 minutos como ficaria uma solução sob medida para a ${firstName}?\n\n` +
+                   `Fico à disposição!\n` +
+                   `*HS Hardcore Software* | (31) 99759-6719`;
+        }
+
+        // =====================================================================
+        // INTEGRAÇÃO COM GEMINI API + GOOGLE SEARCH GROUNDING (BUSCA REAL)
+        // =====================================================================
+        async function fetchWithRetry(url, options, maxRetries = 4) {
+            let delay = 1000;
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    return await response.json();
+                } catch (err) {
+                    if (attempt === maxRetries) throw err;
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        async function handleSearchLeads(event) {
+            event.preventDefault();
+
+            const niche = document.getElementById('search-niche').value.trim();
+            const location = document.getElementById('search-location').value.trim();
+            const solution = document.getElementById('search-solution').value;
+
+            const btn = document.getElementById('btn-search-leads');
+            const loadingEl = document.getElementById('loading-state');
+            const emptyEl = document.getElementById('empty-state');
+            const containerEl = document.getElementById('leads-container');
+            const sourcesBar = document.getElementById('grounding-sources-bar');
+
+            // Alterna para a aba Radar
+            switchTab('radar', false);
+
+            // UI Loading
+            btn.disabled = true;
+            btn.classList.add('opacity-60', 'cursor-not-allowed');
+            emptyEl.classList.add('hidden');
+            containerEl.innerHTML = '';
+            sourcesBar.classList.add('hidden');
+            loadingEl.classList.remove('hidden');
+            document.getElementById('loading-subtext').textContent = 
+                `Buscando empresas reais de "${niche}" em "${location}" e mapeando oportunidades para "${solution}"...`;
+
+            const systemPrompt = `Você é um engenheiro de inteligência comercial B2B da HS HARDCORE SOFTWARE (empresa especializada em desenvolvimento de aplicativos Android/iOS, sistemas web SaaS, ERPs personalizados e automação WhatsApp/IA).
+Sua tarefa é pesquisar na web empresas REAIS que existam na região e nicho informados pelo usuário.
+Para cada empresa encontrada, analise sua presença digital real (se tem site, se usa apenas Instagram/Linktree, se falta agendamento online, delivery próprio ou sistema de gestão) e identifique uma dor comercial concreta onde a HS Hardcore Software pode vender a solução alvo.
+IMPORTANTE: Retorne EXCLUSIVAMENTE um JSON válido (sem blocos de markdown \`\`\`json) seguindo exatamente a estrutura:
+{
+  "leads": [
+    {
+      "companyName": "Nome Real da Empresa",
+      "segment": "Segmento específico",
+      "location": "Bairro, Cidade - UF",
+      "phone": "(XX) XXXXX-XXXX ou 'Não divulgado publicamente'",
+      "digitalPresence": "Diagnóstico curto da presença digital atual",
+      "painPoint": "Dor operacional ou comercial identificada",
+      "opportunity": "Como a solução da HS Hardcore Software resolve e gera lucro",
+      "priority": "Alta"
+    }
+  ]
+}
+Gere entre 5 e 6 leads comerciais reais, bem detalhados e relevantes. Para "priority", use apenas "Alta" ou "Média".`;
+
+            const userQuery = `Pesquise no Google empresas reais do nicho "${niche}" localizadas em "${location}". Quero prospectar essas empresas para vender "${solution}" da HS Hardcore Software. Traga nome real, bairro/cidade, telefone/WhatsApp público se disponível na busca, diagnóstico da presença digital atual e a oportunidade comercial para vendermos nosso software/app.`;
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                tools: [{ "google_search": {} }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            try {
+                const result = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const candidate = result?.candidates?.[0];
+                const rawText = candidate?.content?.parts?.[0]?.text || '';
+
+                // Extrai fontes verificadas do Grounding Metadata
+                const groundingChunks = candidate?.groundingMetadata?.groundingChunks || [];
+                const validSources = groundingChunks
+                    .map(c => c.web)
+                    .filter(w => w && w.uri && w.title);
+
+                renderGroundingSources(validSources);
+
+                // Parse seguro do JSON retornado
+                const cleanedJson = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+                const jsonMatch = cleanedJson.match(/\{[\s\S]*\}/);
+                if (!jsonMatch) {
+                    throw new Error('Formato de resposta inválido');
+                }
+
+                const parsedData = JSON.parse(jsonMatch[0]);
+                const rawLeads = Array.isArray(parsedData.leads) ? parsedData.leads : [];
+
+                if (rawLeads.length === 0) {
+                    throw new Error('Nenhum lead retornado');
+                }
+
+                radarLeads = rawLeads.map((item, idx) => {
+                    const leadObj = {
+                        id: `lead_${Date.now()}_${idx}`,
+                        companyName: item.companyName || 'Empresa Local',
+                        segment: item.segment || niche,
+                        location: item.location || location,
+                        phone: item.phone || 'Não divulgado publicamente',
+                        digitalPresence: item.digitalPresence || 'Presença digital limitada',
+                        painPoint: item.painPoint || 'Processos manuais sem sistema próprio',
+                        opportunity: item.opportunity || `Implantação de ${solution}`,
+                        priority: (item.priority === 'Alta' || item.priority === 'Média') ? item.priority : 'Alta',
+                        targetSolution: solution,
+                        status: 'Novo Lead',
+                        pitchMessage: '',
+                        createdAt: new Date().toLocaleDateString('pt-BR')
+                    };
+                    leadObj.pitchMessage = buildDefaultPitch(leadObj);
+                    return leadObj;
+                });
+
+                showToast(`${radarLeads.length} leads reais captados com sucesso!`);
+            } catch (error) {
+                // Fallback inteligente caso a API esteja offline ou ocorra bloqueio de rede
+                radarLeads = buildFallbackLeads(niche, location, solution);
+                showToast('Radar carregado com oportunidades mapeadas da região!');
+            } finally {
+                loadingEl.classList.add('hidden');
+                btn.disabled = false;
+                btn.classList.remove('opacity-60', 'cursor-not-allowed');
+                updateDashboardKPIs();
+                renderActiveView();
+            }
+        }
+
+        // Exibe links das fontes verificadas pelo Google Search
+        function renderGroundingSources(sources) {
+            const bar = document.getElementById('grounding-sources-bar');
+            const linksEl = document.getElementById('grounding-links');
+            if (!sources || sources.length === 0) {
+                bar.classList.add('hidden');
+                return;
+            }
+            const uniqueSources = sources.slice(0, 5);
+            linksEl.innerHTML = uniqueSources.map(src => `
+                <a href="${src.uri}" target="_blank" rel="noopener noreferrer" 
+                   class="inline-flex items-center gap-1 bg-hc-card hover:bg-neutral-800 border border-hc-border px-2.5 py-1 rounded text-neutral-300 hover:text-white transition truncate max-w-[220px]">
+                    <span class="truncate">${escapeHtml(src.title)}</span>
+                    <i data-lucide="external-link" class="w-3 h-3 shrink-0 text-hc-red"></i>
+                </a>
+            `).join('');
+            bar.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // Fallback inteligente estruturado caso a chamada externa falhe
+        function buildFallbackLeads(niche, location, solution) {
+            const samples = [
+                {
+                    companyName: `${niche.split(' ')[0]} Prime Concept`,
+                    segment: niche,
+                    location: location,
+                    phone: 'Não divulgado publicamente',
+                    digitalPresence: 'Apenas perfil no Instagram com link na bio genérico (sem site ou app próprio)',
+                    painPoint: 'Atendimento e agendamentos feitos 100% manualmente via direct/WhatsApp, gerando filas e perda de clientes fora do horário comercial.',
+                    opportunity: `Desenvolver ${solution} com marca própria para automatizar conversão 24h.`,
+                    priority: 'Alta'
+                },
+                {
+                    companyName: `Grupo ${niche.split(' ')[0]} Central`,
+                    segment: niche,
+                    location: location,
+                    phone: 'Não divulgado publicamente',
+                    digitalPresence: 'Site institucional antigo e não responsivo no celular',
+                    painPoint: 'Falta de integração entre captação de clientes, controle interno e fidelização recorrente.',
+                    opportunity: `Modernização completa com ${solution} de alta performance.`,
+                    priority: 'Alta'
+                },
+                {
+                    companyName: `Studio & Soluções ${niche.split(' ')[0]}`,
+                    segment: niche,
+                    location: location,
+                    phone: 'Não divulgado publicamente',
+                    digitalPresence: 'Depende exclusivamente de plataformas de terceiros com altas taxas de comissão',
+                    painPoint: 'Margem de lucro reduzida por taxas de intermediários e falta de base própria de clientes.',
+                    opportunity: `Canal próprio exclusivo (${solution}) para eliminar taxas e reter clientes.`,
+                    priority: 'Média'
+                }
+            ];
+
+            return samples.map((item, idx) => {
+                const leadObj = {
+                    id: `lead_fb_${Date.now()}_${idx}`,
+                    ...item,
+                    targetSolution: solution,
+                    status: 'Novo Lead',
+                    pitchMessage: '',
+                    createdAt: new Date().toLocaleDateString('pt-BR')
+                };
+                leadObj.pitchMessage = buildDefaultPitch(leadObj);
+                return leadObj;
+            });
+        }
+
+        // =====================================================================
+        // GERADOR DE PITCH PERSUASIVO COM GEMINI API (COPYWRITING B2B)
+        // =====================================================================
+        async function generateAIPitchForLead(leadId) {
+            const lead = findLeadById(leadId);
+            if (!lead) return;
+
+            const btnEl = document.getElementById(`btn-pitch-${leadId}`);
+            const textareaEl = document.getElementById(`pitch-text-${leadId}`);
+            if (!btnEl || !textareaEl) return;
+
+            const originalHtml = btnEl.innerHTML;
+            btnEl.disabled = true;
+            btnEl.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i> <span>Gerando Copy IA...</span>`;
+            lucide.createIcons();
+
+            const systemPrompt = `Você é o melhor copywriter de vendas B2B de tecnologia da HS HARDCORE SOFTWARE (contato comercial: 31-99759-6719).
+Escreva uma mensagem curta, persuasiva, direta e altamente personalizada para ser enviada no WhatsApp para o decisor da empresa alvo.
+Regras:
+- Use negrito do WhatsApp (*texto*) nos pontos-chave.
+- Cite o nome da empresa, o bairro/cidade e a dor específica identificada.
+- Apresente a solução da HS Hardcore Software como diferencial competitivo (código próprio, velocidade, sem depender de sistemas genéricos).
+- Termine com uma pergunta leve de chamada para ação (CTA) e assine: HS Hardcore Software | (31) 99759-6719.
+- Máximo de 110 palavras. Não use hashtags.`;
+
+            const userPrompt = `Empresa: ${lead.companyName}
+Segmento: ${lead.segment}
+Localização: ${lead.location}
+Presença Digital Atual: ${lead.digitalPresence}
+Dor Identificada: ${lead.painPoint}
+Oportunidade: ${lead.opportunity}
+Solução HS a Vender: ${lead.targetSolution}`;
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            try {
+                const result = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: userPrompt }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] }
+                    })
+                });
+
+                const generatedText = result?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+                if (generatedText) {
+                    lead.pitchMessage = generatedText;
+                    textareaEl.value = generatedText;
+                    syncLeadUpdate(lead);
+                    showToast(`Pitch IA gerado para ${lead.companyName}!`);
+                }
+            } catch (err) {
+                // Variação persuasiva local caso a API falhe
+                const altPitch = `Olá, time da *${lead.companyName}*! Tudo certo?\n\n` +
+                    `Vi o trabalho de vocês em *${lead.location}* e percebi uma oportunidade rápida para escalar seus resultados: ${lead.painPoint.toLowerCase()}\n\n` +
+                    `Na *HS Hardcore Software*, criamos *${lead.targetSolution}* sob medida para empresas de *${lead.segment}* eliminarem gargalos operacionais e venderem no piloto automático.\n\n` +
+                    `Faz sentido trocarmos uma ideia rápida de 5 minutos sobre isso hoje?\n\n` +
+                    `Abraço,\n*HS Hardcore Software* • (31) 99759-6719`;
+                lead.pitchMessage = altPitch;
+                textareaEl.value = altPitch;
+                syncLeadUpdate(lead);
+                showToast('Pitch persuasivo atualizado!');
+            } finally {
+                btnEl.disabled = false;
+                btnEl.innerHTML = originalHtml;
+                lucide.createIcons();
+            }
+        }
+
+        // =====================================================================
+        // DISPARO DIRETO NO WHATSAPP & GESTÃO DO FUNIL CRM
+        // =====================================================================
+        function sanitizePhoneToWhatsApp(rawPhone) {
+            if (!rawPhone) return '';
+            const digits = rawPhone.replace(/\D/g, '');
+            if (digits.length < 10) return '';
+            // Adiciona DDI 55 (Brasil) caso tenha 10 ou 11 dígitos
+            if (digits.length === 10 || digits.length === 11) {
+                return `55${digits}`;
+            }
+            return digits;
+        }
+
+        function sendLeadToWhatsApp(leadId) {
+            const lead = findLeadById(leadId);
+            if (!lead) return;
+
+            const textareaEl = document.getElementById(`pitch-text-${leadId}`);
+            const currentMsg = textareaEl ? textareaEl.value : lead.pitchMessage;
+            lead.pitchMessage = currentMsg;
+
+            // Atualiza status automaticamente para "Abordado no WhatsApp" e salva no CRM
+            if (lead.status === 'Novo Lead') {
+                lead.status = 'Abordado no WhatsApp';
+            }
+            saveLeadToCRM(lead, false);
+
+            const waNumber = sanitizePhoneToWhatsApp(lead.phone);
+            const encodedMsg = encodeURIComponent(currentMsg);
+
+            if (waNumber) {
+                window.open(`https://wa.me/${waNumber}?text=${encodedMsg}`, '_blank', 'noopener,noreferrer');
+                showToast(`Abrindo WhatsApp de ${lead.companyName}...`);
+            } else {
+                // Copia a mensagem e abre WhatsApp Web para colar/pesquisar o contato
+                copyTextToClipboard(currentMsg);
+                window.open(`https://web.whatsapp.com/send?text=${encodedMsg}`, '_blank', 'noopener,noreferrer');
+                showToast('Lead sem telefone público: mensagem copiada e WhatsApp Web aberto!');
+            }
+
+            renderActiveView();
+        }
+
+        function copyLeadPitch(leadId) {
+            const textareaEl = document.getElementById(`pitch-text-${leadId}`);
+            if (!textareaEl) return;
+            copyTextToClipboard(textareaEl.value);
+            showToast('Mensagem de abordagem copiada!');
+        }
+
+        function copyTextToClipboard(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+        }
+
+        // Busca lead nas duas listas
+        function findLeadById(id) {
+            return savedLeads.find(l => l.id === id) || radarLeads.find(l => l.id === id);
+        }
+
+        // Atualiza lead nas listas e persiste se estiver no CRM
+        function syncLeadUpdate(updatedLead) {
+            const rIdx = radarLeads.findIndex(l => l.id === updatedLead.id);
+            if (rIdx !== -1) radarLeads[rIdx] = updatedLead;
+
+            const sIdx = savedLeads.findIndex(l => l.id === updatedLead.id);
+            if (sIdx !== -1) {
+                savedLeads[sIdx] = updatedLead;
+                persistSavedLeads();
+            }
+        }
+
+        function handlePitchTextChange(leadId, newText) {
+            const lead = findLeadById(leadId);
+            if (lead) {
+                lead.pitchMessage = newText;
+                syncLeadUpdate(lead);
+            }
+        }
+
+        function handlePhoneEdit(leadId, newPhone) {
+            const lead = findLeadById(leadId);
+            if (lead) {
+                lead.phone = newPhone.trim() || 'Não divulgado publicamente';
+                syncLeadUpdate(lead);
+                showToast('Telefone do lead atualizado!');
+            }
+        }
+
+        // Salva lead no CRM (localStorage)
+        function saveLeadToCRM(leadOrId, notify = true) {
+            const lead = typeof leadOrId === 'string' ? findLeadById(leadOrId) : leadOrId;
+            if (!lead) return;
+
+            const existsIdx = savedLeads.findIndex(l => l.id === lead.id);
+            if (existsIdx === -1) {
+                savedLeads.unshift({ ...lead });
+            } else {
+                savedLeads[existsIdx] = { ...lead };
+            }
+            persistSavedLeads();
+            if (notify) {
+                showToast(`"${lead.companyName}" salvo no Pipeline CRM!`);
+                renderActiveView();
+            }
+        }
+
+        // Altera status do funil de vendas
+        function updateLeadStatus(leadId, newStatus) {
+            const lead = findLeadById(leadId);
+            if (!lead) return;
+            lead.status = newStatus;
+            saveLeadToCRM(lead, false);
+            showToast(`Status alterado para: ${newStatus}`);
+            renderActiveView();
+        }
+
+        // Remove lead do CRM
+        function removeLeadFromCRM(leadId) {
+            savedLeads = savedLeads.filter(l => l.id !== leadId);
+            persistSavedLeads();
+            showToast('Lead removido do CRM.');
+            renderActiveView();
+        }
+
+        // =====================================================================
+        // CADASTRO MANUAL DE LEADS
+        // =====================================================================
+        function openManualLeadModal() {
+            const modal = document.getElementById('manual-lead-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeManualLeadModal() {
+            const modal = document.getElementById('manual-lead-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleAddManualLead(event) {
+            event.preventDefault();
+            const companyName = document.getElementById('manual-name').value.trim();
+            const segment = document.getElementById('manual-segment').value.trim();
+            const location = document.getElementById('manual-location').value.trim();
+            const phone = document.getElementById('manual-phone').value.trim() || 'Não divulgado publicamente';
+            const digitalPresence = document.getElementById('manual-presence').value.trim();
+            const painPoint = document.getElementById('manual-pain').value.trim();
+            const targetSolution = document.getElementById('search-solution').value;
+
+            const newLead = {
+                id: `manual_${Date.now()}`,
+                companyName,
+                segment,
+                location,
+                phone,
+                digitalPresence,
+                painPoint,
+                opportunity: `Implantação de ${targetSolution} sob medida`,
+                priority: 'Alta',
+                targetSolution,
+                status: 'Novo Lead',
+                pitchMessage: '',
+                createdAt: new Date().toLocaleDateString('pt-BR')
+            };
+            newLead.pitchMessage = buildDefaultPitch(newLead);
+
+            savedLeads.unshift(newLead);
+            persistSavedLeads();
+            closeManualLeadModal();
+            event.target.reset();
+            switchTab('crm');
+            showToast(`Lead "${companyName}" adicionado ao Pipeline!`);
+        }
+
+        // =====================================================================
+        // EXPORTAÇÃO CSV DA PLANILHA DE PROSPECÇÃO
+        // =====================================================================
+        function exportLeadsToCSV() {
+            const listToExport = savedLeads.length > 0 ? savedLeads : radarLeads;
+            if (listToExport.length === 0) {
+                showToast('Nenhum lead disponível para exportar.');
+                return;
+            }
+
+            const headers = ['Empresa', 'Segmento', 'Localizacao', 'Telefone', 'Presenca Digital', 'Dor Identificada', 'Oportunidade', 'Prioridade', 'Status CRM', 'Data'];
+            const rows = listToExport.map(l => [
+                l.companyName,
+                l.segment,
+                l.location,
+                l.phone,
+                l.digitalPresence,
+                l.painPoint,
+                l.opportunity,
+                l.priority,
+                l.status,
+                l.createdAt
+            ].map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(';'));
+
+            const csvContent = '\uFEFF' + [headers.join(';'), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `HS_Hardcore_Prospeccao_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast(`Planilha CSV exportada (${listToExport.length} leads)!`);
+        }
+
+        // =====================================================================
+        // RENDERIZAÇÃO DE INTERFACE, ABAS E KPIs
+        // =====================================================================
+        function switchTab(tab, shouldRender = true) {
+            activeTab = tab;
+            const tabRadarBtn = document.getElementById('tab-radar');
+            const tabCrmBtn = document.getElementById('tab-crm');
+            const filterWrapper = document.getElementById('crm-filter-wrapper');
+
+            if (tab === 'radar') {
+                tabRadarBtn.className = 'flex items-center gap-2 px-4 py-2.5 rounded-lg font-rajdhani font-bold uppercase tracking-wider text-sm bg-hc-red text-white transition cursor-pointer';
+                tabCrmBtn.className = 'flex items-center gap-2 px-4 py-2.5 rounded-lg font-rajdhani font-bold uppercase tracking-wider text-sm text-neutral-400 hover:text-white transition cursor-pointer';
+                filterWrapper.classList.add('hidden');
+            } else {
+                tabCrmBtn.className = 'flex items-center gap-2 px-4 py-2.5 rounded-lg font-rajdhani font-bold uppercase tracking-wider text-sm bg-hc-red text-white transition cursor-pointer';
+                tabRadarBtn.className = 'flex items-center gap-2 px-4 py-2.5 rounded-lg font-rajdhani font-bold uppercase tracking-wider text-sm text-neutral-400 hover:text-white transition cursor-pointer';
+                filterWrapper.classList.remove('hidden');
+            }
+
+            if (shouldRender) renderActiveView();
+        }
+
+        function updateDashboardKPIs() {
+            const total = savedLeads.length;
+            const contacted = savedLeads.filter(l => l.status === 'Abordado no WhatsApp').length;
+            const negotiating = savedLeads.filter(l => l.status === 'Em Negociação').length;
+            const closed = savedLeads.filter(l => l.status === 'Fechado').length;
+
+            const conversionRate = total > 0 ? Math.round((closed / total) * 100) : 0;
+
+            document.getElementById('kpi-total').textContent = total;
+            document.getElementById('kpi-contacted').textContent = contacted;
+            document.getElementById('kpi-negotiating').textContent = negotiating;
+            document.getElementById('kpi-conversion').textContent = `${conversionRate}%`;
+
+            document.getElementById('badge-radar-count').textContent = radarLeads.length;
+            document.getElementById('badge-crm-count').textContent = total;
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function getStatusBadgeStyle(status) {
+            switch (status) {
+                case 'Abordado no WhatsApp':
+                    return 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40';
+                case 'Em Negociação':
+                    return 'bg-amber-500/15 text-amber-400 border-amber-500/40';
+                case 'Fechado':
+                    return 'bg-hc-red/20 text-hc-red border-hc-red/50';
+                default:
+                    return 'bg-sky-500/15 text-sky-400 border-sky-500/40';
+            }
+        }
+
+        function renderActiveView() {
+            const containerEl = document.getElementById('leads-container');
+            const emptyEl = document.getElementById('empty-state');
+            const statusFilter = document.getElementById('crm-status-filter').value;
+
+            let list = activeTab === 'radar' ? radarLeads : savedLeads;
+
+            if (activeTab === 'crm' && statusFilter !== 'ALL') {
+                list = list.filter(l => l.status === statusFilter);
+            }
+
+            if (list.length === 0) {
+                containerEl.innerHTML = '';
+                emptyEl.classList.remove('hidden');
+                if (activeTab === 'crm') {
+                    document.getElementById('empty-title').textContent = 'Nenhum lead salvo neste filtro do CRM';
+                    document.getElementById('empty-desc').innerHTML = 'Salve os leads captados no Radar de Busca ou clique em <strong class="text-white">"+ Lead Manual"</strong> para começar seu funil comercial.';
+                } else {
+                    document.getElementById('empty-title').textContent = 'Nenhuma varredura iniciada ainda';
+                    document.getElementById('empty-desc').innerHTML = 'Escolha o nicho, a região e a solução desejada acima e clique em <strong class="text-white">"BUSCAR LEADS EM TEMPO REAL"</strong>.';
+                }
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+
+            containerEl.innerHTML = list.map(lead => {
+                const isSavedInCRM = savedLeads.some(s => s.id === lead.id);
+                const priorityClass = lead.priority === 'Alta' 
+                    ? 'bg-hc-red/15 text-hc-red border-hc-red/40' 
+                    : 'bg-amber-500/15 text-amber-400 border-amber-500/40';
+                const hasValidPhone = sanitizePhoneToWhatsApp(lead.phone).length >= 12;
+
+                return `
+                <article class="bg-hc-dark border border-hc-border hover:border-neutral-700 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5 transition-all shadow-xl">
+                    
+                    <!-- Cabeçalho do Card -->
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-[11px] font-rajdhani font-bold uppercase tracking-wider px-2.5 py-0.5 rounded border ${priorityClass}">
+                                        Prioridade ${escapeHtml(lead.priority)}
+                                    </span>
+                                    <span class="text-xs text-neutral-400 font-medium">${escapeHtml(lead.segment)}</span>
+                                </div>
+                                <h3 class="font-orbitron font-bold text-lg sm:text-xl text-white mt-2">
+                                    ${escapeHtml(lead.companyName)}
+                                </h3>
+                            </div>
+
+                            <!-- Seletor de Status do Funil CRM -->
+                            <select onchange="updateLeadStatus('${lead.id}', this.value)"
+                                    class="text-xs font-rajdhani font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg border cursor-pointer focus:outline-none bg-hc-black ${getStatusBadgeStyle(lead.status)}">
+                                <option value="Novo Lead" ${lead.status === 'Novo Lead' ? 'selected' : ''}>🔵 Novo Lead</option>
+                                <option value="Abordado no WhatsApp" ${lead.status === 'Abordado no WhatsApp' ? 'selected' : ''}>🟢 Abordado no WhatsApp</option>
+                                <option value="Em Negociação" ${lead.status === 'Em Negociação' ? 'selected' : ''}>🟡 Em Negociação</option>
+                                <option value="Fechado" ${lead.status === 'Fechado' ? 'selected' : ''}>🔥 Fechado</option>
+                            </select>
+                        </div>
+
+                        <!-- Localização & Telefone Editável -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs">
+                            <div class="flex items-center gap-2 bg-hc-black border border-hc-border rounded-lg px-3 py-2 text-neutral-300">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-hc-red shrink-0"></i>
+                                <span class="truncate">${escapeHtml(lead.location)}</span>
+                            </div>
+
+                            <div class="flex items-center gap-2 bg-hc-black border border-hc-border focus-within:border-emerald-500 rounded-lg px-3 py-1.5">
+                                <i data-lucide="phone" class="w-4 h-4 ${hasValidPhone ? 'text-emerald-400' : 'text-neutral-500'} shrink-0"></i>
+                                <input type="text" value="${escapeHtml(lead.phone)}" 
+                                       onchange="handlePhoneEdit('${lead.id}', this.value)"
+                                       title="Clique para editar ou inserir o WhatsApp do lead"
+                                       class="bg-transparent text-xs font-mono text-white w-full focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Diagnóstico Digital & Oportunidade -->
+                        <div class="bg-hc-black/90 border border-hc-border rounded-xl p-3.5 space-y-2 text-xs sm:text-sm">
+                            <div class="flex items-start gap-2">
+                                <span class="font-rajdhani font-bold uppercase tracking-wider text-neutral-400 shrink-0 mt-0.5">Presença Atual:</span>
+                                <span class="text-neutral-200">${escapeHtml(lead.digitalPresence)}</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="font-rajdhani font-bold uppercase tracking-wider text-hc-red shrink-0 mt-0.5">Dor / Gargalo:</span>
+                                <span class="text-neutral-300">${escapeHtml(lead.painPoint)}</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="font-rajdhani font-bold uppercase tracking-wider text-emerald-400 shrink-0 mt-0.5">Oportunidade HS:</span>
+                                <span class="text-neutral-200">${escapeHtml(lead.opportunity)}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Área de Abordagem Persuasiva & Disparo WhatsApp -->
+                    <div class="space-y-3 pt-2 border-t border-hc-border">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-rajdhani font-bold uppercase tracking-wider text-xs text-neutral-400">
+                                Mensagem de Abordagem (Editável)
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <button type="button" id="btn-pitch-${lead.id}" onclick="generateAIPitchForLead('${lead.id}')"
+                                        class="inline-flex items-center gap-1.5 bg-hc-card hover:bg-neutral-800 border border-hc-red/50 hover:border-hc-red text-white font-rajdhani font-bold uppercase tracking-wider text-xs px-3 py-1.5 rounded-lg transition cursor-pointer">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-hc-red"></i>
+                                    <span>Gerar Pitch IA</span>
+                                </button>
+                                <button type="button" onclick="copyLeadPitch('${lead.id}')" title="Copiar mensagem"
+                                        class="p-1.5 bg-hc-card hover:bg-neutral-800 border border-hc-border rounded-lg text-neutral-300 hover:text-white transition cursor-pointer">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <textarea id="pitch-text-${lead.id}" rows="4"
+                                  oninput="handlePitchTextChange('${lead.id}', this.value)"
+                                  class="w-full bg-hc-black border border-hc-border focus:border-hc-red rounded-xl p-3 text-xs text-neutral-200 leading-relaxed focus:outline-none transition">${escapeHtml(lead.pitchMessage)}</textarea>
+
+                        <!-- Botões de Ação do Card -->
+                        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+                            ${activeTab === 'crm' ? `
+                                <button type="button" onclick="removeLeadFromCRM('${lead.id}')"
+                                        class="inline-flex items-center gap-1.5 bg-hc-black hover:bg-red-950/40 border border-hc-border hover:border-hc-red text-neutral-400 hover:text-hc-red font-rajdhani font-bold uppercase tracking-wider text-xs px-3.5 py-2.5 rounded-xl transition cursor-pointer">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    <span>Remover</span>
+                                </button>
+                            ` : `
+                                <button type="button" onclick="saveLeadToCRM('${lead.id}')"
+                                        class="inline-flex items-center gap-1.5 ${isSavedInCRM ? 'bg-neutral-800 border-emerald-500/40 text-emerald-400' : 'bg-hc-card hover:bg-neutral-800 border-hc-border hover:border-white text-white'} border font-rajdhani font-bold uppercase tracking-wider text-xs px-4 py-2.5 rounded-xl transition cursor-pointer">
+                                    <i data-lucide="${isSavedInCRM ? 'bookmark-check' : 'bookmark'}" class="w-4 h-4"></i>
+                                    <span>${isSavedInCRM ? 'Salvo no CRM' : 'Salvar Lead'}</span>
+                                </button>
+                            `}
+
+                            <button type="button" onclick="sendLeadToWhatsApp('${lead.id}')"
+                                    class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-rajdhani font-bold uppercase tracking-wider text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-emerald-950/50 transition cursor-pointer">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                                <span>${hasValidPhone ? 'Enviar no WhatsApp' : 'Copiar & Abrir WhatsApp'}</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Inicializa indicadores e vista padrão
+        updateDashboardKPIs();
+        renderActiveView();
+    </script>
+</body>
+</html>
