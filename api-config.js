@@ -1,1 +1,1 @@
-window.HS_API_BASE_URL = '';
+window.HS_API_BASE_URL = 'https://hs-hardcore-software-prospector-api.onrender.com';
