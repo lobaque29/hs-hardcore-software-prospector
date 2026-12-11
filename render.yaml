@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: hs-hardcore-software-prospector-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://lobaque29.github.io

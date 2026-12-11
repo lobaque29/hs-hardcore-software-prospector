@@ -1,0 +1,1 @@
+window.HS_API_BASE_URL = '';

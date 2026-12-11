@@ -41,6 +41,8 @@
         }
     </script>
 
+    <script src="./api-config.js"></script>
+
     <style>
         body {
             background-color: #050505;
@@ -485,11 +487,12 @@
         // Constantes da Marca HS Hardcore Software
         const HS_COMMERCIAL_PHONE = '31-99759-6719';
         const STORAGE_KEY = 'hs_hardcore_crm_leads_v1';
-        const apiKey = ""; // Injetada automaticamente pelo ambiente em tempo de execução
+        const apiBaseUrl = String(window.HS_API_BASE_URL || '').replace(/\/+$/, '');
 
         // Estado Global da Aplicação
         let activeTab = 'radar'; // 'radar' | 'crm'
         let radarLeads = [];
+        let radarSearchError = '';
         let savedLeads = loadSavedLeadsFromStorage();
 
         // Carrega leads salvos do localStorage
@@ -547,21 +550,21 @@
         // =====================================================================
         // INTEGRAÇÃO COM GEMINI API + GOOGLE SEARCH GROUNDING (BUSCA REAL)
         // =====================================================================
-        async function fetchWithRetry(url, options, maxRetries = 4) {
-            let delay = 1000;
-            for (let attempt = 0; attempt <= maxRetries; attempt++) {
-                try {
-                    const response = await fetch(url, options);
-                    if (!response.ok) {
-                        throw new Error(`HTTP ${response.status}`);
-                    }
-                    return await response.json();
-                } catch (err) {
-                    if (attempt === maxRetries) throw err;
-                    await new Promise(res => setTimeout(res, delay));
-                    delay *= 2;
-                }
+        async function postToApi(path, payload) {
+            const isGitHubPages = window.location.hostname.endsWith('.github.io');
+            if (!apiBaseUrl && isGitHubPages) {
+                throw new Error('A busca real ainda não foi configurada. O backend precisa ser publicado e definido em api-config.js.');
             }
+
+            const endpoint = apiBaseUrl || window.location.origin;
+            const response = await fetch(`${endpoint}${path}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(result.error || 'Não foi possível concluir a solicitação.');
+            return result;
         }
 
         async function handleSearchLeads(event) {
@@ -577,6 +580,8 @@
             const containerEl = document.getElementById('leads-container');
             const sourcesBar = document.getElementById('grounding-sources-bar');
 
+            radarSearchError = '';
+
             // Alterna para a aba Radar
             switchTab('radar', false);
 
@@ -590,68 +595,15 @@
             document.getElementById('loading-subtext').textContent = 
                 `Buscando empresas reais de "${niche}" em "${location}" e mapeando oportunidades para "${solution}"...`;
 
-            const systemPrompt = `Você é um engenheiro de inteligência comercial B2B da HS HARDCORE SOFTWARE (empresa especializada em desenvolvimento de aplicativos Android/iOS, sistemas web SaaS, ERPs personalizados e automação WhatsApp/IA).
-Sua tarefa é pesquisar na web empresas REAIS que existam na região e nicho informados pelo usuário.
-Para cada empresa encontrada, analise sua presença digital real (se tem site, se usa apenas Instagram/Linktree, se falta agendamento online, delivery próprio ou sistema de gestão) e identifique uma dor comercial concreta onde a HS Hardcore Software pode vender a solução alvo.
-IMPORTANTE: Retorne EXCLUSIVAMENTE um JSON válido (sem blocos de markdown \`\`\`json) seguindo exatamente a estrutura:
-{
-  "leads": [
-    {
-      "companyName": "Nome Real da Empresa",
-      "segment": "Segmento específico",
-      "location": "Bairro, Cidade - UF",
-      "phone": "(XX) XXXXX-XXXX ou 'Não divulgado publicamente'",
-      "digitalPresence": "Diagnóstico curto da presença digital atual",
-      "painPoint": "Dor operacional ou comercial identificada",
-      "opportunity": "Como a solução da HS Hardcore Software resolve e gera lucro",
-      "priority": "Alta"
-    }
-  ]
-}
-Gere entre 5 e 6 leads comerciais reais, bem detalhados e relevantes. Para "priority", use apenas "Alta" ou "Média".`;
-
-            const userQuery = `Pesquise no Google empresas reais do nicho "${niche}" localizadas em "${location}". Quero prospectar essas empresas para vender "${solution}" da HS Hardcore Software. Traga nome real, bairro/cidade, telefone/WhatsApp público se disponível na busca, diagnóstico da presença digital atual e a oportunidade comercial para vendermos nosso software/app.`;
-
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-            const payload = {
-                contents: [{ parts: [{ text: userQuery }] }],
-                tools: [{ "google_search": {} }],
-                systemInstruction: {
-                    parts: [{ text: systemPrompt }]
-                }
-            };
-
             try {
-                const result = await fetchWithRetry(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                const candidate = result?.candidates?.[0];
-                const rawText = candidate?.content?.parts?.[0]?.text || '';
-
-                // Extrai fontes verificadas do Grounding Metadata
-                const groundingChunks = candidate?.groundingMetadata?.groundingChunks || [];
-                const validSources = groundingChunks
-                    .map(c => c.web)
-                    .filter(w => w && w.uri && w.title);
-
-                renderGroundingSources(validSources);
-
-                // Parse seguro do JSON retornado
-                const cleanedJson = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
-                const jsonMatch = cleanedJson.match(/\{[\s\S]*\}/);
-                if (!jsonMatch) {
-                    throw new Error('Formato de resposta inválido');
-                }
-
-                const parsedData = JSON.parse(jsonMatch[0]);
-                const rawLeads = Array.isArray(parsedData.leads) ? parsedData.leads : [];
+                const result = await postToApi('/api/search', { niche, location, solution });
+                const rawLeads = Array.isArray(result.leads) ? result.leads : [];
 
                 if (rawLeads.length === 0) {
-                    throw new Error('Nenhum lead retornado');
+                    throw new Error('A busca não encontrou empresas verificáveis. Tente outro segmento ou região.');
                 }
+
+                renderGroundingSources(Array.isArray(result.sources) ? result.sources : []);
 
                 radarLeads = rawLeads.map((item, idx) => {
                     const leadObj = {
@@ -664,6 +616,7 @@ Gere entre 5 e 6 leads comerciais reais, bem detalhados e relevantes. Para "prio
                         painPoint: item.painPoint || 'Processos manuais sem sistema próprio',
                         opportunity: item.opportunity || `Implantação de ${solution}`,
                         priority: (item.priority === 'Alta' || item.priority === 'Média') ? item.priority : 'Alta',
+                        sourceUrls: Array.isArray(item.sourceUrls) ? item.sourceUrls : [],
                         targetSolution: solution,
                         status: 'Novo Lead',
                         pitchMessage: '',
@@ -673,11 +626,12 @@ Gere entre 5 e 6 leads comerciais reais, bem detalhados e relevantes. Para "prio
                     return leadObj;
                 });
 
-                showToast(`${radarLeads.length} leads reais captados com sucesso!`);
+                showToast(`${radarLeads.length} empresas encontradas. Confira as fontes antes de prospectar.`);
             } catch (error) {
-                // Fallback inteligente caso a API esteja offline ou ocorra bloqueio de rede
-                radarLeads = buildFallbackLeads(niche, location, solution);
-                showToast('Radar carregado com oportunidades mapeadas da região!');
+                radarLeads = [];
+                radarSearchError = error.message || 'Busca real indisponível. Tente novamente mais tarde.';
+                sourcesBar.classList.add('hidden');
+                showToast(radarSearchError);
             } finally {
                 loadingEl.classList.add('hidden');
                 btn.disabled = false;
@@ -707,55 +661,6 @@ Gere entre 5 e 6 leads comerciais reais, bem detalhados e relevantes. Para "prio
             lucide.createIcons();
         }
 
-        // Fallback inteligente estruturado caso a chamada externa falhe
-        function buildFallbackLeads(niche, location, solution) {
-            const samples = [
-                {
-                    companyName: `${niche.split(' ')[0]} Prime Concept`,
-                    segment: niche,
-                    location: location,
-                    phone: 'Não divulgado publicamente',
-                    digitalPresence: 'Apenas perfil no Instagram com link na bio genérico (sem site ou app próprio)',
-                    painPoint: 'Atendimento e agendamentos feitos 100% manualmente via direct/WhatsApp, gerando filas e perda de clientes fora do horário comercial.',
-                    opportunity: `Desenvolver ${solution} com marca própria para automatizar conversão 24h.`,
-                    priority: 'Alta'
-                },
-                {
-                    companyName: `Grupo ${niche.split(' ')[0]} Central`,
-                    segment: niche,
-                    location: location,
-                    phone: 'Não divulgado publicamente',
-                    digitalPresence: 'Site institucional antigo e não responsivo no celular',
-                    painPoint: 'Falta de integração entre captação de clientes, controle interno e fidelização recorrente.',
-                    opportunity: `Modernização completa com ${solution} de alta performance.`,
-                    priority: 'Alta'
-                },
-                {
-                    companyName: `Studio & Soluções ${niche.split(' ')[0]}`,
-                    segment: niche,
-                    location: location,
-                    phone: 'Não divulgado publicamente',
-                    digitalPresence: 'Depende exclusivamente de plataformas de terceiros com altas taxas de comissão',
-                    painPoint: 'Margem de lucro reduzida por taxas de intermediários e falta de base própria de clientes.',
-                    opportunity: `Canal próprio exclusivo (${solution}) para eliminar taxas e reter clientes.`,
-                    priority: 'Média'
-                }
-            ];
-
-            return samples.map((item, idx) => {
-                const leadObj = {
-                    id: `lead_fb_${Date.now()}_${idx}`,
-                    ...item,
-                    targetSolution: solution,
-                    status: 'Novo Lead',
-                    pitchMessage: '',
-                    createdAt: new Date().toLocaleDateString('pt-BR')
-                };
-                leadObj.pitchMessage = buildDefaultPitch(leadObj);
-                return leadObj;
-            });
-        }
-
         // =====================================================================
         // GERADOR DE PITCH PERSUASIVO COM GEMINI API (COPYWRITING B2B)
         // =====================================================================
@@ -772,36 +677,9 @@ Gere entre 5 e 6 leads comerciais reais, bem detalhados e relevantes. Para "prio
             btnEl.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i> <span>Gerando Copy IA...</span>`;
             lucide.createIcons();
 
-            const systemPrompt = `Você é o melhor copywriter de vendas B2B de tecnologia da HS HARDCORE SOFTWARE (contato comercial: 31-99759-6719).
-Escreva uma mensagem curta, persuasiva, direta e altamente personalizada para ser enviada no WhatsApp para o decisor da empresa alvo.
-Regras:
-- Use negrito do WhatsApp (*texto*) nos pontos-chave.
-- Cite o nome da empresa, o bairro/cidade e a dor específica identificada.
-- Apresente a solução da HS Hardcore Software como diferencial competitivo (código próprio, velocidade, sem depender de sistemas genéricos).
-- Termine com uma pergunta leve de chamada para ação (CTA) e assine: HS Hardcore Software | (31) 99759-6719.
-- Máximo de 110 palavras. Não use hashtags.`;
-
-            const userPrompt = `Empresa: ${lead.companyName}
-Segmento: ${lead.segment}
-Localização: ${lead.location}
-Presença Digital Atual: ${lead.digitalPresence}
-Dor Identificada: ${lead.painPoint}
-Oportunidade: ${lead.opportunity}
-Solução HS a Vender: ${lead.targetSolution}`;
-
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
             try {
-                const result = await fetchWithRetry(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: [{ parts: [{ text: userPrompt }] }],
-                        systemInstruction: { parts: [{ text: systemPrompt }] }
-                    })
-                });
-
-                const generatedText = result?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+                const result = await postToApi('/api/pitch', { lead });
+                const generatedText = result.text;
                 if (generatedText) {
                     lead.pitchMessage = generatedText;
                     textareaEl.value = generatedText;
@@ -1122,6 +1000,9 @@ Solução HS a Vender: ${lead.targetSolution}`;
                 if (activeTab === 'crm') {
                     document.getElementById('empty-title').textContent = 'Nenhum lead salvo neste filtro do CRM';
                     document.getElementById('empty-desc').innerHTML = 'Salve os leads captados no Radar de Busca ou clique em <strong class="text-white">"+ Lead Manual"</strong> para começar seu funil comercial.';
+                } else if (radarSearchError) {
+                    document.getElementById('empty-title').textContent = 'Busca real não concluída';
+                    document.getElementById('empty-desc').textContent = `${radarSearchError} Nenhum resultado fictício foi exibido.`;
                 } else {
                     document.getElementById('empty-title').textContent = 'Nenhuma varredura iniciada ainda';
                     document.getElementById('empty-desc').innerHTML = 'Escolha o nicho, a região e a solução desejada acima e clique em <strong class="text-white">"BUSCAR LEADS EM TEMPO REAL"</strong>.';
@@ -1197,6 +1078,12 @@ Solução HS a Vender: ${lead.targetSolution}`;
                                 <span class="text-neutral-200">${escapeHtml(lead.opportunity)}</span>
                             </div>
                         </div>
+                        ${Array.isArray(lead.sourceUrls) && lead.sourceUrls.length ? `
+                            <div class="flex flex-wrap gap-2 text-xs">
+                                <span class="font-rajdhani font-bold uppercase text-neutral-500">Fontes verificáveis:</span>
+                                ${lead.sourceUrls.map(url => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">${escapeHtml(new URL(url).hostname)}</a>`).join('')}
+                            </div>
+                        ` : ''}
                     </div>
 
                     <!-- Área de Abordagem Persuasiva & Disparo WhatsApp -->
